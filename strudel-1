@@ -1,0 +1,35 @@
+setcpm(36)
+
+// one brightness slider
+const lpf = slider(6000.6, 200, 6000)
+
+// three mix sliders (0 = off, 1 = full)
+const midMix  = slider(1, 0, 1)   // starts ON
+const highMix = slider(1, 0, 1)   // starts OFF
+const padMix  = slider(1, 0, 1)   // starts OFF
+
+// ── MID ARP ──────────────────────────────────────────
+$: note("[f3 c4 g3 e4 c4 e3 f4 a4]")
+   .decay(0.1)
+   .delay(0.375)
+   .sound("square")
+   .lpf(lpf)
+   .gain(midMix)
+
+
+// ── HIGH SHIMMER ─────────────────────────────────────
+$: note("[- - - c5 - - - a5]")
+   .decay(0.08)
+   .delay(0.375)
+   .sound("square")
+   .lpf(lpf)
+   .gain(highMix)
+
+
+// ── BASSLINE ──────────────────────────────
+$: note("f2 a2 d2 e2")
+   .slow(4)
+   .seg(16)
+   .sound("gm_voice_oohs")
+   .lpf(lpf)
+   .gain(padMix)
